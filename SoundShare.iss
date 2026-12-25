@@ -2,13 +2,23 @@
 ; SEE THE DOCUMENTATION FOR DETAILS ON CREATING INNO SETUP SCRIPT FILES!
 
 #define MyAppName "SoundShare"
-#define MyAppVersion "2026.07.11"
-#define BuildHour "18"
+#define MyAppVersion "2026.12.25"
+#define BuildHour "21"
 #define MyAppPublisher "UMUTech"
 #define MyAppURL "https://umutech.com/"
 #define MyAppExeName "SoundShare.exe"
 #define MyApp2Name "MicShare"
 #define MyApp2ExeName "MicShare.exe"
+
+#ifdef Arm64
+  #define AllowedArchs "arm64"
+  #define TargetBinDir ".\bin\ARM64"
+  #define OutputSuffix "_ARM64"
+#else
+  #define AllowedArchs "x64compatible"
+  #define TargetBinDir ".\bin\x64"
+  #define OutputSuffix "_x64"
+#endif
 
 [Setup]
 ; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
@@ -24,25 +34,20 @@ AppUpdatesURL={#MyAppURL}
 DefaultDirName={autopf}\{#MyAppPublisher}\{#MyAppName}
 DisableDirPage=yes
 UninstallDisplayIcon={app}\bin\{#MyAppExeName}
-; "ArchitecturesAllowed=x64compatible" specifies that Setup cannot run
-; on anything but x64 and Windows 11 on Arm.
-ArchitecturesAllowed=x64compatible
-; "ArchitecturesInstallIn64BitMode=x64compatible" requests that the
-; install be done in "64-bit mode" on x64 or Windows 11 on Arm,
-; meaning it should use the native 64-bit Program Files directory and
-; the 64-bit view of the registry.
-ArchitecturesInstallIn64BitMode=x64compatible
+
+ArchitecturesAllowed={#AllowedArchs}
+ArchitecturesInstallIn64BitMode={#AllowedArchs}
 DisableProgramGroupPage=yes
 ; Remove the following line to run in administrative install mode (install for all users).
 ; PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
-OutputBaseFilename=SoundShareSetup_v{#MyAppVersion}
+OutputBaseFilename=SoundShareSetup_v{#MyAppVersion}{#OutputSuffix}
 SignTool=UMU
 SolidCompression=yes
 VersionInfoVersion={#MyAppVersion}.{#BuildHour}
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoCopyright=Copyright {#MyAppPublisher} 2025
-VersionInfoOriginalFileName=SoundShareSetup_v{#MyAppVersion}
+VersionInfoOriginalFileName=SoundShareSetup_v{#MyAppVersion}{#OutputSuffix}
 WizardStyle=modern
 
 [Code]
@@ -142,16 +147,16 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: ".\assets\*"; DestDir: "{app}\assets"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: ".\bin\avutil-60.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: ".\bin\{#MyAppExeName}"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: ".\bin\{#MyAppExeName}.en-US.mui"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: ".\bin\{#MyAppExeName}.zh-CN.mui"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: ".\bin\{#MyApp2ExeName}"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: ".\bin\{#MyApp2ExeName}.en-US.mui"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: ".\bin\{#MyApp2ExeName}.zh-CN.mui"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: ".\bin\swresample-6.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: ".\bin\WebView2Loader.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: ".\bin\XAudio2_9Redist.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "{#TargetBinDir}\avutil-61.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "{#TargetBinDir}\{#MyAppExeName}"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "{#TargetBinDir}\{#MyAppExeName}.en-US.mui"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "{#TargetBinDir}\{#MyAppExeName}.zh-CN.mui"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "{#TargetBinDir}\{#MyApp2ExeName}"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "{#TargetBinDir}\{#MyApp2ExeName}.en-US.mui"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "{#TargetBinDir}\{#MyApp2ExeName}.zh-CN.mui"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "{#TargetBinDir}\swresample-7.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+; Source: "{#TargetBinDir}\WebView2Loader.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
+Source: "{#TargetBinDir}\XAudio2_9Redist.dll"; DestDir: "{app}\bin"; Flags: ignoreversion
 Source: ".\conf\*"; DestDir: "{app}\conf"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: ".\licenses\*"; DestDir: "{app}\licenses"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: ".\root\*"; DestDir: "{app}\root"; Flags: ignoreversion recursesubdirs createallsubdirs
