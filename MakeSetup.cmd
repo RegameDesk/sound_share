@@ -9,10 +9,10 @@ if %ERRORLEVEL% EQU 0 (
         if not defined ISCC_EXE set "ISCC_EXE=%%i"
     )
 ) else (
-    if exist "C:\Program Files\Inno Setup 7\ISCC.exe" (
-        set "ISCC_EXE=C:\Program Files\Inno Setup 7\ISCC.exe"
+    if exist "%ProgramFiles%\Inno Setup 7\ISCC.exe" (
+        set "ISCC_EXE=%ProgramFiles%\Inno Setup 7\ISCC.exe"
     ) else (
-        echo Error: ISCC.exe not found in PATH or "C:\Program Files\Inno Setup 7\".
+        echo Error: ISCC.exe not found in PATH or "%ProgramFiles%\Inno Setup 7\".
         exit /b 1
     )
 )
